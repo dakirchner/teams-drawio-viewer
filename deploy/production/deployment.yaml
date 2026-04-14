@@ -1,0 +1,74 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: teams-drawio-viewer
+  namespace: teams-drawio-viewer
+  labels:
+    app: teams-drawio-viewer
+spec:
+  replicas: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: teams-drawio-viewer
+  template:
+    metadata:
+      labels:
+        app: teams-drawio-viewer
+    spec:
+      containers:
+      - name: teams-drawio-viewer
+        image: ${DOCKER_IMAGE}:${IMAGE_TAG}
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 80
+          name: http
+          protocol: TCP
+        env:
+        - name: VITE_CLIENT_ID
+          valueFrom:
+            secretKeyRef:
+              name: teams-drawio-viewer-secret
+              key: VITE_CLIENT_ID
+        - name: VITE_TENANT_ID
+          valueFrom:
+            secretKeyRef:
+              name: teams-drawio-viewer-secret
+              key: VITE_TENANT_ID
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "50m"
+          limits:
+            memory: "128Mi"
+            cpu: "200m"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 80
+          initialDelaySeconds: 10
+          periodSeconds: 30
+          timeoutSeconds: 5
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          timeoutSeconds: 3
+          failureThreshold: 3
+        volumeMounts:
+        - name: nginx-config
+          mountPath: /etc/nginx/conf.d/default.conf
+          subPath: nginx.conf
+      volumes:
+      - name: nginx-config
+        configMap:
+          name: teams-drawio-viewer-config
+      imagePullSecrets:
+      - name: registry-secret

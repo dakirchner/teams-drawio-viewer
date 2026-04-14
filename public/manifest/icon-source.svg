@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <!-- Flowchart-Motiv. draw.io-inspiriert, kein offizielles draw.io-Logo. -->
+  <rect width="192" height="192" fill="#0066B3" rx="0"/>
+  <g fill="none" stroke="white" stroke-width="3" stroke-linejoin="round">
+    <rect x="82" y="52" width="28" height="28" fill="white" stroke="white"/>
+    <rect x="52" y="112" width="28" height="28" fill="white" stroke="white"/>
+    <rect x="112" y="112" width="28" height="28" fill="white" stroke="white"/>
+    <path d="M96 80 L66 112 M96 80 L126 112"/>
+  </g>
+</svg>

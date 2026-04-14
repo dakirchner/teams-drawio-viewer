@@ -1,0 +1,63 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.16/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.16",
+  "version": "1.0.0",
+  "id": "<your-teams-app-id>",
+  "packageName": "com.example.drawioviewer",
+  "developer": {
+    "name": "Your Company",
+    "websiteUrl": "https://example.com",
+    "privacyUrl": "https://example.com/privacy",
+    "termsOfUseUrl": "https://example.com/terms"
+  },
+  "name": {
+    "short": "Diagramme Viewer",
+    "full": "Draw.io File Viewer für Teams "
+  },
+  "description": {
+    "short": "Zeigt draw.io-Dateien aus SharePoint an",
+    "full": "Listet alle draw.io-Diagramme aus dem aktuellen Team-Channel auf und öffnet sie direkt in diagrams.net zur Bearbeitung."
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "accentColor": "#FFFFFF",
+  "configurableTabs": [
+    {
+      "configurationUrl": "https://<your-app-domain>/index.html",
+      "canUpdateConfiguration": true,
+      "scopes": [
+        "team",
+        "groupchat"
+      ]
+    }
+  ],
+  "staticTabs": [
+    {
+      "entityId": "drawioviewer",
+      "name": "Diagramme",
+      "contentUrl": "https://<your-app-domain>/index.html",
+      "websiteUrl": "https://<your-app-domain>/index.html",
+      "scopes": [
+        "personal"
+      ]
+    }
+  ],
+  "permissions": [
+    "identity",
+    "messageTeamMembers"
+  ],
+  "validDomains": [
+    "<your-app-domain>",
+    "app.diagrams.net",
+    "embed.diagrams.net",
+    "*.sharepoint.com",
+    "*.office.com",
+    "graph.microsoft.com"
+  ],
+  "webApplicationInfo": {
+    "id": "<your-azure-ad-client-id>",
+    "resource": "api://<your-app-domain>/<your-azure-ad-client-id>"
+  }
+}
